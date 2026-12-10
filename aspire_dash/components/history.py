@@ -78,7 +78,7 @@ def _history_modal_toggle(card_clicks, _close, store):
                                  title=rec.get("label"),
                                  lower_is_better=rec.get("lower_is_better", False),
                                  benchmarks=rec.get("benchmarks"), bands=rec.get("bands"),
-                                 height=400, width=None)
+                                 bar_groups=rec.get("bar_groups"), height=400, width=None)
             # r margin widened for the right-margin mean / benchmark labels; shorter
             # height so the modal doesn't need a vertical scroll.
             # keep the figure's label-sized right margin if it needs more than 130

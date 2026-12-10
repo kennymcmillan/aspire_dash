@@ -283,7 +283,8 @@ def aspire_hover_template(unit: str = "", title_key: str = "x",
 # literals; everything else maps to a theme token.
 _HIST_BAR_LATEST = ASPIRE["600"]                 # aspire-600 - the latest test
 _HIST_BAR_MUTED = _hex_to_rgba(ASPIRE["600"], 0.24)  # navy at low opacity - prior tests
-_HIST_BEST_OUTLINE = GOLD                        # Aspire gold ring on the best test
+_HIST_BEST_OUTLINE = GOLD                        # Aspire gold star above the best test
+_GLYPH = {"diamond": "◆", "circle": "●", "square": "■", "triangle-up": "▲"}  # bar_groups icons
 _HIST_MEAN_LINE = SLATE["500"]                   # slate-500 - the dashed mean rule
 _HIST_VALUE_BOX = "#0a5ba8"                      # lighter navy chip behind each value
 _HIST_MEAN_LABEL = SLATE["600"]                  # slate-600 - readable mean label
@@ -361,10 +362,11 @@ def _band_range(lo, hi):
 
 
 def history_figure(series, unit=None, title=None, *, lower_is_better=False,
-                   benchmarks=None, bands=None, last_n=12, height=360, width=560):
+                   benchmarks=None, bands=None, last_n=12, height=360, width=560,
+                   bar_groups=None):
     """Column history chart from `series` = [(date, value), ...] oldest->newest.
 
-    The latest bar is highlighted (aspire-600), the best test is gold-ringed, each
+    The latest bar is highlighted (aspire-600), the best test gets a gold star, each
     bar carries a value chip boxed at its top, and a dashed mean rule is drawn. The
     mean + benchmark labels sit in the RIGHT margin, de-collided ggrepel-style with
     thin leader lines back to each rule's true height.
@@ -391,6 +393,10 @@ def history_figure(series, unit=None, title=None, *, lower_is_better=False,
         green -> green (0.103.0).
     last_n : int
         Keep only the most recent ``last_n`` tests (default 12).
+    bar_groups : dict or None
+        ``{date: (label, colour, symbol)}`` puts a small icon above each bar naming its
+        group (e.g. strength-testing day v readiness check; symbol = diamond, circle,
+        square or triangle-up) plus a legend. Bar fills are unchanged (0.113.0).
     height, width : int or None
         Figure size. Pass ``width=None`` for a responsive full-width chart.
     """
@@ -414,10 +420,7 @@ def history_figure(series, unit=None, title=None, *, lower_is_better=False,
 
     colors = [_HIST_BAR_MUTED] * n
     colors[-1] = _HIST_BAR_LATEST
-    line_colors = ["rgba(0,0,0,0)"] * n
-    line_widths = [0] * n
-    line_colors[best_idx] = _HIST_BEST_OUTLINE
-    line_widths[best_idx] = 2.5
+    groups = {pd.to_datetime(k).strftime("%d-%b-%Y"): g for k, g in (bar_groups or {}).items()}
 
     # Per-bar change vs the previous test, absolute AND % (0.105.0).
     first = ("first test" if prev_v is None else
@@ -427,11 +430,23 @@ def history_figure(series, unit=None, title=None, *, lower_is_better=False,
         for i in range(1, n)]
     fig = go.Figure()
     fig.add_bar(x=dates, y=vals, marker_color=colors,
-                marker_line_color=line_colors, marker_line_width=line_widths,
                 cliponaxis=False, customdata=[[ch] for ch in changes],
                 hovertemplate="%{x}<br>" + (title or "value") + ": %{y}"
                               + (f" {unit}" if unit else "")
                               + "<br>vs last: %{customdata[0]}<extra></extra>")
+    # Per-bar group icon above the bar (e.g. strength-testing day v readiness check), then
+    # the best test's gold star above that (Kenny 2026-12-10: icons, not fills or a ring).
+    for i, (d, v) in enumerate(zip(dates, vals)):
+        g = groups.get(d)
+        if g:
+            fig.add_annotation(x=d, y=v, text=_GLYPH.get(g[2], "●"), showarrow=False, yanchor="bottom",
+                               yshift=2, font=dict(size=13, color=g[1]))
+        if i == best_idx:
+            fig.add_annotation(x=d, y=v, text="★", showarrow=False, yanchor="bottom",
+                               yshift=17 if g else 2, font=dict(size=17, color=_HIST_BEST_OUTLINE))
+    for label, colour, symbol in dict.fromkeys(g for d, g in groups.items() if d in dates):
+        fig.add_scatter(x=[None], y=[None], mode="markers", name=label, hoverinfo="skip",  # legend key
+                        marker=dict(symbol=symbol, size=10, color=colour))
     # Value chips: each test's number in a small navy box with white text, sat at the
     # TOP of its own bar (boxing it inside the bar top de-collides it from the mean rule).
     for d, v in zip(dates, vals):
@@ -531,7 +546,9 @@ def history_figure(series, unit=None, title=None, *, lower_is_better=False,
     r_margin = max(120, int(longest * 6.9) + 48)
     fig.update_layout(
         template="aspire", height=height, width=width,
-        margin=dict(l=60, r=r_margin, t=44, b=70), bargap=0.30, showlegend=False,
+        margin=dict(l=60, r=r_margin, t=44, b=70), bargap=0.30, showlegend=bool(groups),
+        legend=dict(orientation="h", x=0, y=1.0, yanchor="bottom", font=dict(size=11),
+                    bgcolor="rgba(0,0,0,0)"),
         title=dict(text=title or "", font=dict(size=15, color=_HIST_AXIS), x=0.02, xanchor="left"),
         xaxis=dict(title=None, type="category", tickfont=dict(size=12, color=_HIST_AXIS),
                    tickangle=-45, showgrid=False, linecolor="#cbd5e1", ticks="outside",

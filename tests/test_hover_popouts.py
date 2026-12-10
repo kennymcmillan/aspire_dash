@@ -29,23 +29,20 @@ def test_history_figure_boxes_a_value_chip_on_every_bar():
     assert all(c.font.color == "white" for c in chips)
 
 
-def test_history_figure_one_bar_trace_best_test_gold_ringed():
+def test_history_figure_one_bar_trace_best_test_gold_starred():
     series = [("2026-01-01", 30.0), ("2026-03-01", 35.0), ("2026-06-01", 32.0)]
     fig = history_figure(series, unit="cm", title="CMJ")
     bars = [t for t in fig.data if t.type == "bar"]
     assert len(bars) == 1
-    # best (max) is index 1; it carries the gold ring (width 2.5) and gold colour
-    widths = list(bars[0].marker.line.width)
-    assert widths[1] == 2.5 and max(widths) == 2.5 and widths.count(2.5) == 1
-    assert bars[0].marker.line.color[1].lower() == "#fbb800"   # GOLD token
+    # best (max) is index 1; it carries the one gold star (0.113.0: star replaced the ring)
+    stars = [a for a in fig.layout.annotations if a.text == "★"]
+    assert [a.x for a in stars] == ["01-Mar-2026"] and stars[0].font.color.lower() == "#fbb800"
 
 
-def test_history_figure_lower_is_better_rings_the_minimum():
+def test_history_figure_lower_is_better_stars_the_minimum():
     series = [("2026-01-01", 12.0), ("2026-03-01", 11.5), ("2026-06-01", 12.2)]
     fig = history_figure(series, unit="s", lower_is_better=True, title="Sprint")
-    bars = [t for t in fig.data if t.type == "bar"][0]
-    widths = list(bars.marker.line.width)
-    assert widths.index(2.5) == 1                   # the fastest (min) test is best
+    assert [a.x for a in fig.layout.annotations if a.text == "★"] == ["01-Mar-2026"]  # fastest = best
 
 
 def test_history_figure_draws_a_leader_line_when_labels_collide():
