@@ -429,7 +429,7 @@ def history_figure(series, unit=None, title=None, *, lower_is_better=False,
         _hist_fmt_delta(vals[i] - vals[i - 1], unit, vals[i - 1], _delta_dp(vals[i - 1], unit))
         for i in range(1, n)]
     fig = go.Figure()
-    fig.add_bar(x=dates, y=vals, marker_color=colors,
+    fig.add_bar(x=dates, y=vals, marker_color=colors, showlegend=False,
                 cliponaxis=False, customdata=[[ch] for ch in changes],
                 hovertemplate="%{x}<br>" + (title or "value") + ": %{y}"
                               + (f" {unit}" if unit else "")

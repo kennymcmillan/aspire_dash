@@ -22,7 +22,7 @@ def test_bar_groups_put_an_icon_on_every_bar_and_a_legend_key_per_group():
          "2026-12-02": ("Strength testing", "#E8590C", "diamond")}
     fig = history_figure(S, unit="W/kg", bar_groups=g)
     assert _texts(fig, "●") == ["18-Nov-2026", "25-Nov-2026"] and _texts(fig, "◆") == ["02-Dec-2026"]
-    assert fig.layout.showlegend is True
+    assert fig.layout.showlegend is True and fig.data[0].showlegend is False   # no 'trace 0' key
     assert [(t.name, t.marker.symbol) for t in fig.data[1:]] == [("Readiness check", "circle"),
                                                                 ("Strength testing", "diamond")]
     star = next(a for a in fig.layout.annotations if a.text == "★")
