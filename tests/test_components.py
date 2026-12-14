@@ -272,3 +272,13 @@ def test_kpi_stat_renders():
     from aspire_dash.components import kpi_stat
     out = kpi_stat("Days lost", 234, sub="last 12 months")
     assert is_dash_component(out)
+
+
+def test_dark_mode_is_off():
+    """2026-12-14: one shared localStorage key forced dark into apps without dark styles."""
+    from pathlib import Path
+    from aspire_dash.components import dark_mode_toggle
+    js = (Path(__file__).parents[1] / "aspire_dash" / "assets" / "dark_mode.js").read_text()
+    assert "classList.remove('dark')" in js and "removeItem('aspire-dark-mode')" in js
+    assert "classList.add" not in js and "setItem" not in js
+    assert dark_mode_toggle().style == {"display": "none"}

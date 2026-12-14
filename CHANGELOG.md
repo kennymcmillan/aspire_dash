@@ -4,6 +4,13 @@ All notable changes to `aspire_dash`. The library follows
 [Semantic Versioning](https://semver.org/) within the 0.x line —
 additive minors, breaking changes get a major bump when we get there.
 
+## [0.113.2] - 2026-12-14 (dark mode off)
+
+- `dark_mode.js` now removes `html.dark` and deletes the saved `aspire-dark-mode` key.
+  Every app on posit.aspire.qa shares one origin, so pressing the moon in one app turned
+  dark on in apps whose cards have no dark styles (white text on white badges and pills).
+- `dark_mode_toggle()` returns a hidden span, so existing callers still build.
+
 ## [0.112.0] - 2026-11-07 (custom zone models)
 
 ### Added

@@ -1,21 +1,6 @@
-/* Dark mode toggle — saves preference to localStorage */
-document.addEventListener('DOMContentLoaded', function() {
-    // Restore saved preference
-    if (localStorage.getItem('aspire-dark-mode') === 'true') {
-        document.documentElement.classList.add('dark');
-    }
-
-    // Toggle on button click
-    document.addEventListener('click', function(e) {
-        var btn = e.target.closest('#dark-mode-toggle');
-        if (!btn) return;
-        document.documentElement.classList.toggle('dark');
-        var isDark = document.documentElement.classList.contains('dark');
-        localStorage.setItem('aspire-dark-mode', isDark);
-        // Update icon
-        var icon = btn.querySelector('i');
-        if (icon) {
-            icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
-        }
-    });
-});
+/* Dark mode is OFF in every Aspire app (Kenny 2026-12-14). Every app on posit.aspire.qa
+   shares one origin, so the old saved 'aspire-dark-mode' turned dark on in apps whose
+   cards don't support it (white text on white badges and pills). This clears the class
+   and the saved key, which also fixes apps still on an older aspire_dash. */
+document.documentElement.classList.remove('dark');
+try { localStorage.removeItem('aspire-dark-mode'); } catch (e) { /* storage blocked */ }

@@ -217,20 +217,9 @@ def filter_bar(children):
 # ── Dark Mode Toggle ────────────────────────────────────────────────────────
 
 def dark_mode_toggle():
-    """Dark mode toggle button — place in header right_content.
-
-    Requires dark_mode.js (copied by setup_app). Saves preference to localStorage.
-    """
-    return html.Button(
-        html.I(className="fa-solid fa-moon", style={"fontSize": "14px", "color": SLATE["500"]}),
-        id="dark-mode-toggle",
-        n_clicks=0,
-        style={
-            "background": "none", "border": "none", "cursor": "pointer",
-            "padding": "8px", "borderRadius": "8px",
-            "display": "flex", "alignItems": "center", "justifyContent": "center",
-        },
-    )
+    """Kept so existing callers still build. Dark mode is off in every app (2026-12-14):
+    one localStorage key shared across posit.aspire.qa broke apps without dark styles."""
+    return html.Span(id="dark-mode-toggle", style={"display": "none"})
 
 
 
