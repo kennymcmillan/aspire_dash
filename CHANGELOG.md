@@ -4,6 +4,14 @@ All notable changes to `aspire_dash`. The library follows
 [Semantic Versioning](https://semver.org/) within the 0.x line —
 additive minors, breaking changes get a major bump when we get there.
 
+## [0.113.3] - 2026-12-17 (Dash controls in Aspire blue)
+
+### Fixed
+- Dropdowns, checklists, radios, sliders, date pickers, tabs and inputs showed Dash 4's default purple (#7f4bc4).
+  `--Dash-Fill-Interactive-*` now point at the Aspire blues. Checked on Dash 4.1.0 and 4.5.2.
+- `sports.data_table` default `max_width` is 100%, was 880px: a wide table was cut and scrolled with empty space beside it.
+  Narrow tables stay as wide as their content. Passing `max_width` works as before.
+
 ## [0.113.2] - 2026-12-14 (dark mode off)
 
 - `dark_mode.js` now removes `html.dark` and deletes the saved `aspire-dark-mode` key.

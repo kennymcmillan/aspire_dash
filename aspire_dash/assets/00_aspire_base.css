@@ -5628,3 +5628,10 @@ img.flag-chip__img[class*="flag-img--"] { display: inline-block; vertical-align:
     border-left: 4px solid #004185;
 }
 .draw-row__head { margin-bottom: 6px; }
+
+/* Dash 4 controls (dropdown, checklist, radio, slider, date picker, tabs, inputs) take their colours from these
+   variables. Dash's own accent is purple #7f4bc4. :root:root because Dash injects its :root block after our CSS. */
+:root:root {
+    --Dash-Fill-Interactive-Strong: var(--aspire-600, #004185);
+    --Dash-Fill-Interactive-Weak: var(--aspire-50, #eff6ff);
+}

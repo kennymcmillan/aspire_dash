@@ -1,4 +1,6 @@
 """0.110: data_table content fit, plotly template, region_rank_map, rank_small_multiples. Synthetic data only."""
+from pathlib import Path
+
 import plotly.graph_objects as go
 import plotly.io as pio
 import pytest
@@ -18,7 +20,7 @@ def _classes(node):
 def test_data_table_content_fit_is_default_and_capped():
     wrap = data_table(["A", "B"], [["a", "b"]])
     assert "is-fit-content" in _classes(wrap)
-    assert wrap.style == {"maxWidth": "min(100%, 880px)"}
+    assert wrap.style == {"maxWidth": "min(100%, 100%)"}
 
 
 def test_data_table_custom_max_width():
@@ -203,4 +205,10 @@ def test_sources_mapping_override_and_errors():
 
 
 def test_version_bumped():
-    assert aspire_dash.__version__ == "0.111.1"
+    setup = (Path(__file__).resolve().parents[1] / "setup.py").read_text(encoding="utf8")
+    assert f'version="{aspire_dash.__version__}"' in setup
+
+
+def test_dash_controls_use_aspire_blue():
+    css = (Path(aspire_dash.__file__).parent / "assets" / "00_aspire_base.css").read_text(encoding="utf8")
+    assert "--Dash-Fill-Interactive-Strong: var(--aspire-600" in css

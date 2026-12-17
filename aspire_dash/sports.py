@@ -586,7 +586,7 @@ def data_row(cells, header=False, highlight=False):
 
 
 def data_table(columns, rows, *, highlight=None, row_class=None, id=None, className="",
-               fit="content", max_width="880px"):
+               fit="content", max_width="100%"):
     """Assemble a hover/highlight data grid from the ``.aspire-data-row`` family.
 
     A thin assembler over the same classes :func:`data_row` uses, adding
@@ -627,7 +627,7 @@ def data_table(columns, rows, *, highlight=None, row_class=None, id=None, classN
         wider table scrolls sideways inside its own box (phones included).
         ``"full"``: the pre-0.110 behaviour, at least the full width of the container.
     max_width : str
-        Cap for ``fit="content"`` (any CSS length), default ``"880px"``. Ignored by ``"full"``.
+        Cap for ``fit="content"`` (any CSS length), default ``"100%"``. Ignored by ``"full"``.
 
     Returns
     -------
