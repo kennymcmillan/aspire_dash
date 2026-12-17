@@ -4,6 +4,11 @@ All notable changes to `aspire_dash`. The library follows
 [Semantic Versioning](https://semver.org/) within the 0.x line —
 additive minors, breaking changes get a major bump when we get there.
 
+## [0.113.4] - 2026-12-17 (table column lines)
+
+### Fixed
+- `data_table`: column lines were broken on rows with two or more text lines; they now run the full row height.
+
 ## [0.113.3] - 2026-12-17 (Dash controls in Aspire blue)
 
 ### Fixed

@@ -3981,10 +3981,11 @@ body {
 }
 .aspire-data-table-scroll.is-fit-content .aspire-data-row {
     min-height: 36px;
-    align-items: center;
+    align-items: stretch;  /* column lines run the full row height */
 }
 .aspire-data-table-scroll.is-fit-content .aspire-data-row__cell {
     padding: 6px 12px;
+    align-content: center;
 }
 .aspire-data-table-scroll.is-fit-content .aspire-data-row.is-header {
     background: #f1f5f9;
