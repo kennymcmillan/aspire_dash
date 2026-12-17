@@ -5636,3 +5636,19 @@ img.flag-chip__img[class*="flag-img--"] { display: inline-block; vertical-align:
     --Dash-Fill-Interactive-Strong: var(--aspire-600, #004185);
     --Dash-Fill-Interactive-Weak: var(--aspire-50, #eff6ff);
 }
+
+/* export_buttons and other className="btn-outline" buttons: the class had no rule, so they showed the browser's
+   black border. */
+.btn-outline {
+    background: #fff;
+    border: 1px solid var(--slate-300, #cbd5e1);
+    border-radius: 6px;
+    color: var(--slate-700, #334155);
+    font-family: inherit;
+    font-weight: 500;
+    cursor: pointer;
+}
+.btn-outline:hover {
+    border-color: var(--aspire-600, #004185);
+    color: var(--aspire-600, #004185);
+}
