@@ -70,11 +70,12 @@ Usage in any Dash app:
     setup_app(app)
 """
 
+import filecmp
 import os
 import shutil
 import dash_bootstrap_components as dbc
 
-__version__ = "0.113.5"  # keep in lock-step with setup.py
+__version__ = "0.113.6"  # keep in lock-step with setup.py
 
 
 def normalised_path(pathname: str | None) -> str:
@@ -232,7 +233,8 @@ def setup_app(app, page_title=False, quality=False, loading_label=None):
         for f in files:
             src = os.path.join(root, f)
             dst = os.path.join(dst_dir, f)
-            if not os.path.exists(dst) or os.path.getmtime(src) > os.path.getmtime(dst):
+            # content, not dates: a bundle's older copy can carry a newer date than the installed library
+            if not os.path.exists(dst) or not filecmp.cmp(src, dst, shallow=False):
                 shutil.copy2(src, dst)
 
     # Dash 4.x raises ImportedInsideCallbackError if a component library is

@@ -4,6 +4,13 @@ All notable changes to `aspire_dash`. The library follows
 [Semantic Versioning](https://semver.org/) within the 0.x line —
 additive minors, breaking changes get a major bump when we get there.
 
+## [0.113.6] - 2026-12-17 (assets always match the library)
+
+### Fixed
+- `setup_app` copied a shared file only when the library's date was newer, so an app that keeps copies in git could
+  serve old CSS and JS after a library upgrade (Asian Games chat broke on it). It now compares content. App styles
+  belong in the app's own files (`10_app.css` and up), not in edited copies of library files.
+
 ## [0.113.5] - 2026-12-17 (outline buttons)
 
 ### Fixed

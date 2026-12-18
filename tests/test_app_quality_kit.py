@@ -208,3 +208,15 @@ def test_scaffold_opts_in_and_passes_baseline(tmp_path, monkeypatch, _isolated_d
         for m in list(sys.modules):
             if m == "app" or m.startswith("pages"):
                 sys.modules.pop(m, None)
+
+
+def test_setup_app_replaces_an_old_copy_with_a_newer_date(tmp_path):
+    import os
+    import time
+    app = dash.Dash("t_assets", assets_folder=str(tmp_path))
+    stale = tmp_path / "00_aspire_base.css"
+    stale.write_text("/* old */")
+    os.utime(stale, (time.time() + 86400,) * 2)
+    setup_app(app)
+    with open(os.path.join(_ASSETS_DIR, stale.name), "rb") as f:
+        assert stale.read_bytes() == f.read()
